@@ -21,7 +21,7 @@ export default function Home() {
                     {/* Main Heading with Typed Animation */}
                     <div className="animate-fade-in-up animation-delay-200">
                         <div className="flex flex-wrap items-center gap-2 text-xl md:text-3xl font-bold">
-                            <h1 className="text-gray-800 dark:text-white">Hi, I'm</h1>
+                            <h1 className="text-gray-800 dark:text-white">I'm</h1>
                             <span className="text-blue-600">Vikash</span>
                             <span className="text-gray-800 dark:text-white">-</span>
                             <ReactTyped
