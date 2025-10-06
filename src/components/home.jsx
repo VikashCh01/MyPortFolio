@@ -6,7 +6,7 @@ import pic from "../../public/new.jpg";
 
 export default function Home() {
     return (
-        <section id="HOME" className="max-w-screen-2xl container mx-auto px-6 md:px-16 py-8 md:py-16">
+        <section id="HOME" className="max-w-screen-2xl container mx-auto px-6 md:px-16 py-8 md:py-8">
             <div className="flex flex-col md:flex-row items-center justify-between gap-8 md:gap-16">
 
                 {/* Left Section */}
@@ -34,8 +34,7 @@ export default function Home() {
                             />
                         </div>
                     </div>
-
-
+                    
                     {/* Description */}
                     <div className="animate-fade-in-up animation-delay-400">
                         <p className="text-sm md:text-base leading-relaxed text-gray-700 dark:text-gray-300">
