@@ -1,5 +1,20 @@
-import React, { useState } from "react";
-import { FaPaperPlane, FaUser, FaEnvelope, FaComment } from "react-icons/fa";
+import { useState } from "react";
+import {
+  FaPaperPlane,
+  FaUser,
+  FaEnvelope,
+  FaComment,
+  FaPhoneAlt,
+  FaMapMarkerAlt,
+  FaClock,
+  FaLinkedin,
+  FaGitlab,
+} from "react-icons/fa";
+import Reveal from "./Reveal";
+import { PROFILE } from "../data/portfolioData";
+
+const WEB_APP_URL =
+  "https://script.google.com/macros/s/AKfycbzdSPS-mA1FyGHEon-qeCoAUsJkZl6EXIwvJxE1LXC4n7GhF2Oo2xwBmnrdbJzANb3V/exec";
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -7,20 +22,18 @@ export default function Contact() {
     email: "",
     message: "",
   });
-
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [responseMessage, setResponseMessage] = useState("");
-
-  const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzdSPS-mA1FyGHEon-qeCoAUsJkZl6EXIwvJxE1LXC4n7GhF2Oo2xwBmnrdbJzANb3V/exec";
+  const [status, setStatus] = useState({ type: "", text: "" });
 
   const handleChange = (e) => {
     const { name, value } = e.target;
-    setFormData({ ...formData, [name]: value });
+    setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setIsSubmitting(true);
+    setStatus({ type: "", text: "" });
 
     try {
       await fetch(WEB_APP_URL, {
@@ -30,96 +43,146 @@ export default function Contact() {
         mode: "no-cors",
       });
 
-      setResponseMessage("✅ Message sent successfully! I'll get back to you soon.");
+      setStatus({
+        type: "success",
+        text: "Message sent successfully! I'll get back to you soon.",
+      });
       setFormData({ fullName: "", email: "", message: "" });
-    } catch (error) {
-      setResponseMessage("❌ There was an error. Please try again.");
+    } catch {
+      setStatus({
+        type: "error",
+        text: "Could not send message right now. Please reach out via email or phone.",
+      });
+    } finally {
+      setIsSubmitting(false);
     }
-
-    setIsSubmitting(false);
   };
 
   return (
-    <section id="CONTACTS" className="max-w-screen-2xl mx-auto px-6 md:px-16 lg:px-24 py-2 md:py-16">
-      
-      {/* Header Section */}
-      <div className="text-center mb-12">
-        <h1 className="text-3xl md:text-4xl font-bold text-gray-800 mb-4">
-          Get In Touch
-        </h1>
-        <p className="text-gray-600 max-w-2xl mx-auto text-lg">
-          Have a project in mind or want to collaborate? Feel free to reach out - I'd love to hear from you!
-        </p>
-      </div>
+    <section
+      id="CONTACTS"
+      className="max-w-screen-2xl mx-auto px-5 sm:px-8 lg:px-16 py-14 md:py-20 scroll-mt-24"
+    >
+      <Reveal>
+        <div className="text-center mb-12">
+          <span className="text-xs font-mono uppercase tracking-widest text-cyan-400">
+            05. Get In Touch
+          </span>
+          <h2 className="text-2xl sm:text-4xl font-bold text-white mt-2">
+            Let&apos;s Work <span className="text-cyan-400">Together</span>
+          </h2>
+          <p className="text-slate-400 max-w-2xl mx-auto text-sm sm:text-base mt-3">
+            Have a full-stack project, ERP/CRM requirement, or software engineering role in mind?
+            Reach out directly or send a message below.
+          </p>
+        </div>
+      </Reveal>
 
-      <div className="flex flex-col lg:flex-row gap-12 items-start">
-        
-        {/* Contact Information */}
-        <div className="lg:w-2/5 space-y-6">
-          <div className="bg-gradient-to-r from-blue-50 to-indigo-50 rounded-xl p-6">
-            <h3 className="text-xl font-semibold text-gray-800 mb-4">Let's Talk</h3>
-            
-            <div className="space-y-4">
-              <div className="flex items-center gap-4 p-3 bg-white rounded-lg shadow-sm">
-                <div className="bg-blue-100 p-3 rounded-full">
-                  <FaEnvelope className="text-blue-600 text-lg" />
-                </div>
-                <div>
-                  <p className="text-sm text-gray-600">Email</p>
-                  <p className="font-medium text-gray-800">vk643478@gmail.com</p>
-                </div>
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        {/* Left Contact Info */}
+        <Reveal delay={100} className="lg:col-span-5 space-y-4">
+          <div className="rounded-2xl bg-slate-900/65 border border-slate-800/90 p-6 backdrop-blur-xl space-y-4">
+            <h3 className="text-lg font-bold text-white mb-2">
+              Direct Contact
+            </h3>
+
+            <a
+              href={PROFILE.phoneHref}
+              className="flex items-center gap-4 p-3.5 rounded-xl bg-slate-950/70 border border-slate-800/80 hover:border-emerald-500/40 transition-colors group"
+            >
+              <div className="p-3 rounded-xl bg-emerald-500/10 text-emerald-400">
+                <FaPhoneAlt />
               </div>
-
-              <div className="flex items-center gap-4 p-3 bg-white rounded-lg shadow-sm">
-                <div className="bg-green-100 p-3 rounded-full">
-                  <FaUser className="text-green-600 text-lg" />
-                </div>
-                <div>
-                  <p className="text-sm text-gray-600">Availability</p>
-                  <p className="font-medium text-gray-800">Open for projects</p>
-                </div>
+              <div>
+                <p className="text-xs text-slate-400">Phone</p>
+                <p className="text-sm sm:text-base font-medium text-white group-hover:text-emerald-300 transition-colors">
+                  {PROFILE.phone}
+                </p>
               </div>
+            </a>
 
-              <div className="flex items-center gap-4 p-3 bg-white rounded-lg shadow-sm">
-                <div className="bg-purple-100 p-3 rounded-full">
-                  <FaComment className="text-purple-600 text-lg" />
-                </div>
-                <div>
-                  <p className="text-sm text-gray-600">Response Time</p>
-                  <p className="font-medium text-gray-800">Within 24 hours</p>
-                </div>
+            <a
+              href={PROFILE.emailHref}
+              className="flex items-center gap-4 p-3.5 rounded-xl bg-slate-950/70 border border-slate-800/80 hover:border-cyan-500/40 transition-colors group"
+            >
+              <div className="p-3 rounded-xl bg-cyan-500/10 text-cyan-400">
+                <FaEnvelope />
+              </div>
+              <div>
+                <p className="text-xs text-slate-400">Email</p>
+                <p className="text-sm sm:text-base font-medium text-white group-hover:text-cyan-300 transition-colors break-all">
+                  {PROFILE.email}
+                </p>
+              </div>
+            </a>
+
+            <div className="flex items-center gap-4 p-3.5 rounded-xl bg-slate-950/70 border border-slate-800/80">
+              <div className="p-3 rounded-xl bg-indigo-500/10 text-indigo-400">
+                <FaMapMarkerAlt />
+              </div>
+              <div>
+                <p className="text-xs text-slate-400">Location</p>
+                <p className="text-sm sm:text-base font-medium text-white">
+                  {PROFILE.location}
+                </p>
               </div>
             </div>
-          </div>
 
-          {/* Quick Tips */}
-          <div className="bg-yellow-50 border-l-4 border-yellow-400 p-4 rounded">
-            <p className="text-sm text-yellow-800">
-              💡 Please provide detailed information about your project for a better response.
-            </p>
-          </div>
-        </div>
+            <div className="flex items-center gap-4 p-3.5 rounded-xl bg-slate-950/70 border border-slate-800/80">
+              <div className="p-3 rounded-xl bg-purple-500/10 text-purple-400">
+                <FaClock />
+              </div>
+              <div>
+                <p className="text-xs text-slate-400">Response Time</p>
+                <p className="text-sm sm:text-base font-medium text-white">
+                  Within 24 hours
+                </p>
+              </div>
+            </div>
 
-        {/* Contact Form */}
-        <div className="lg:w-3/5 w-full">
-          <div className="bg-white rounded-xl shadow-lg border border-gray-100 p-6 md:p-8">
-            
-            {responseMessage && (
-              <div className={`p-4 rounded-lg mb-6 text-center font-medium ${
-                responseMessage.includes("✅") 
-                  ? "bg-green-100 text-green-700 border border-green-200" 
-                  : "bg-red-100 text-red-700 border border-red-200"
-              }`}>
-                {responseMessage}
+            <div className="flex gap-3 pt-2">
+              <a
+                href={PROFILE.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xl bg-slate-950/80 border border-slate-800 text-sm font-medium text-slate-300 hover:text-cyan-300 hover:border-cyan-500/40 transition-colors"
+              >
+                <FaLinkedin /> LinkedIn
+              </a>
+              <a
+                href={PROFILE.gitlab}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xl bg-slate-950/80 border border-slate-800 text-sm font-medium text-slate-300 hover:text-orange-300 hover:border-orange-500/40 transition-colors"
+              >
+                <FaGitlab /> GitLab
+              </a>
+            </div>
+          </div>
+        </Reveal>
+
+        {/* Right Contact Form */}
+        <Reveal delay={160} className="lg:col-span-7">
+          <div className="rounded-2xl bg-slate-900/65 border border-slate-800/90 p-6 sm:p-8 backdrop-blur-xl shadow-xl">
+            {status.text && (
+              <div
+                className={`p-4 rounded-xl mb-6 text-sm font-medium border ${
+                  status.type === "success"
+                    ? "bg-emerald-500/10 text-emerald-300 border-emerald-500/30"
+                    : "bg-rose-500/10 text-rose-300 border-rose-500/30"
+                }`}
+              >
+                {status.text}
               </div>
             )}
 
-            <form onSubmit={handleSubmit} className="space-y-6">
-              
-              {/* Full Name */}
-              <div className="space-y-2">
-                <label htmlFor="fullName" className="flex items-center gap-2 font-medium text-gray-700">
-                  <FaUser className="text-blue-600" />
+            <form onSubmit={handleSubmit} className="space-y-5">
+              <div>
+                <label
+                  htmlFor="fullName"
+                  className="flex items-center gap-2 text-sm font-medium text-slate-300 mb-2"
+                >
+                  <FaUser className="text-cyan-400 text-xs" />
                   Full Name
                 </label>
                 <input
@@ -130,14 +193,16 @@ export default function Contact() {
                   onChange={handleChange}
                   placeholder="Enter your full name"
                   required
-                  className="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200"
+                  className="w-full px-4 py-3 rounded-xl bg-slate-950/80 border border-slate-800 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition-all"
                 />
               </div>
 
-              {/* Email */}
-              <div className="space-y-2">
-                <label htmlFor="email" className="flex items-center gap-2 font-medium text-gray-700">
-                  <FaEnvelope className="text-blue-600" />
+              <div>
+                <label
+                  htmlFor="email"
+                  className="flex items-center gap-2 text-sm font-medium text-slate-300 mb-2"
+                >
+                  <FaEnvelope className="text-cyan-400 text-xs" />
                   Email Address
                 </label>
                 <input
@@ -148,14 +213,16 @@ export default function Contact() {
                   onChange={handleChange}
                   placeholder="Enter your email address"
                   required
-                  className="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200"
+                  className="w-full px-4 py-3 rounded-xl bg-slate-950/80 border border-slate-800 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition-all"
                 />
               </div>
 
-              {/* Message */}
-              <div className="space-y-2">
-                <label htmlFor="message" className="flex items-center gap-2 font-medium text-gray-700">
-                  <FaComment className="text-blue-600" />
+              <div>
+                <label
+                  htmlFor="message"
+                  className="flex items-center gap-2 text-sm font-medium text-slate-300 mb-2"
+                >
+                  <FaComment className="text-cyan-400 text-xs" />
                   Your Message
                 </label>
                 <textarea
@@ -163,26 +230,25 @@ export default function Contact() {
                   name="message"
                   value={formData.message}
                   onChange={handleChange}
-                  placeholder="Tell me about your project or inquiry..."
-                  rows="3"
+                  placeholder="Tell me about your project or opportunity..."
+                  rows="4"
                   required
-                  className="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200 resize-none"
+                  className="w-full px-4 py-3 rounded-xl bg-slate-950/80 border border-slate-800 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 transition-all resize-none"
                 />
               </div>
 
-              {/* Submit Button */}
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className={`w-full py-3 px-6 rounded-lg font-semibold transition-all duration-200 flex items-center justify-center gap-2 ${
-                  isSubmitting 
-                    ? "bg-gray-400 cursor-not-allowed" 
-                    : "bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 transform hover:-translate-y-1"
-                } text-white shadow-lg`}
+                className={`w-full py-3.5 px-6 rounded-xl font-semibold text-sm sm:text-base flex items-center justify-center gap-2.5 transition-all duration-300 ${
+                  isSubmitting
+                    ? "bg-slate-700 text-slate-300 cursor-not-allowed"
+                    : "bg-gradient-to-r from-cyan-500 to-indigo-600 text-white shadow-lg shadow-cyan-500/20 hover:shadow-cyan-500/40 hover:-translate-y-0.5"
+                }`}
               >
                 {isSubmitting ? (
                   <>
-                    <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
+                    <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
                     Sending...
                   </>
                 ) : (
@@ -192,10 +258,9 @@ export default function Contact() {
                   </>
                 )}
               </button>
-
             </form>
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

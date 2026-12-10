@@ -1,154 +1,174 @@
-import React from 'react'
-import { SiPhp, SiNextdotjs } from "react-icons/si";
-import { FaLaravel, FaReact, FaNodeJs, FaGithub, FaLinkedin, FaInstagramSquare, FaEnvelope, FaCode, FaDatabase, FaServer } from "react-icons/fa";
+import {
+  FaGitlab,
+  FaLinkedin,
+  FaEnvelope,
+  FaPhoneAlt,
+  FaArrowRight,
+  FaCode,
+} from "react-icons/fa";
 import { ReactTyped } from "react-typed";
-import pic from "../../public/new.jpg";
+import { PROFILE } from "../data/portfolioData";
+
+const HERO_STACK = ["React.js", "Next.js", "Node.js", "PHP (Laravel)", "MySQL", "MS SQL"];
 
 export default function Home() {
-    return (
-        <section id="HOME" className="max-w-screen-2xl container mx-auto px-6 md:px-16 py-8 md:py-8">
-            <div className="flex flex-col md:flex-row items-center justify-between gap-8 md:gap-16">
+  const scrollTo = (id) => {
+    const el = document.getElementById(id);
+    if (el) {
+      window.scrollTo({ top: el.offsetTop - 80, behavior: "smooth" });
+    }
+  };
 
-                {/* Left Section */}
-                <div className="md:w-1/2 space-y-6 order-2 md:order-1">
-                    {/* Welcome Text with Animation */}
-                    <div className="animate-fade-in-up">
-                        <span className="text-lg md:text-xl font-medium text-gray-600 dark:text-gray-400">
-                            Welcome to My Portfolio
-                        </span>
-                    </div>
+  return (
+    <section
+      id="HOME"
+      className="relative overflow-hidden max-w-screen-2xl mx-auto px-5 sm:px-8 lg:px-16 pt-10 pb-16 md:pt-14 md:pb-24"
+    >
+      <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-10 lg:gap-12">
+        {/* Left Hero Column */}
+        <div className="lg:col-span-7 space-y-6 order-2 lg:order-1">
+          {/* Availability Pill */}
+          <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-slate-900/80 border border-slate-700/80 backdrop-blur-md shadow-sm">
+            <span className="relative flex h-2.5 w-2.5">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500" />
+            </span>
+            <span className="text-xs sm:text-sm font-medium text-slate-300">
+              {PROFILE.experienceYears} Experience • Open for Opportunities
+            </span>
+          </div>
 
-                    {/* Main Heading with Typed Animation */}
-                    <div className="animate-fade-in-up animation-delay-200">
-                        <div className="flex flex-wrap items-center gap-2 text-xl md:text-3xl font-bold">
-                            <h1 className="text-gray-800 dark:text-white">I'm</h1>
-                            <span className="text-blue-600">Vikash</span>
-                            <span className="text-gray-800 dark:text-white">-</span>
-                            <ReactTyped
-                                className="text-gradient bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent"
-                                strings={["Full Stack Developer"]}
-                                typeSpeed={60}
-                                backSpeed={40}
-                                loop={true}
-                                cursorChar="|"
-                            />
-                        </div>
-                    </div>
-                    
-                    {/* Description */}
-                    <div className="animate-fade-in-up animation-delay-400">
-                        <p className="text-sm md:text-base leading-relaxed text-gray-700 dark:text-gray-300">
-                            I am a passionate developer with expertise in {" "}
-                            <span className="font-bold text-blue-600 dark:text-blue-400">PHP, Laravel, React, Node.js, Next.js, MySQL, and MSSQL</span>.
-                            I specialize in building dynamic, responsive applications with exceptional performance and user experience.
-                        </p>
+          {/* Main Heading & Typed Role */}
+          <div className="space-y-3">
+            <h1 className="text-3xl sm:text-5xl xl:text-6xl font-extrabold tracking-tight text-white leading-tight">
+              Hi, I&apos;m{" "}
+              <span className="text-gradient-animated">{PROFILE.name}</span>
+            </h1>
 
-                        <div className="mt-4 p-4 bg-red-50 dark:bg-red-900/20 border-l-4 border-red-500 rounded-r-lg">
-                            <p className="font-bold text-red-700 dark:text-red-300 text-sm md:text-base">
-                                💻 Skilled in back-end systems, RESTful APIs, and scalable solutions using Laravel/CI.
-                            </p>
-                        </div>
-
-                        <p className="text-sm md:text-base leading-relaxed text-gray-700 dark:text-gray-300 mt-4">
-                            I follow modern development practices including version control, testing, and secure data management.
-                            Passionate about continuous learning and delivering innovative solutions that make a difference.
-                        </p>
-                    </div>
-
-                    {/* Tech Stack Badges */}
-                    <div className="animate-fade-in-up animation-delay-600">
-                        <div className="flex flex-wrap gap-3 mt-6">
-                            <span className="px-3 py-1 bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 rounded-full text-xs font-medium border border-blue-200 dark:border-blue-700">
-                                Laravel
-                            </span>
-                            <span className="px-3 py-1 bg-cyan-100 dark:bg-cyan-900/30 text-cyan-700 dark:text-cyan-300 rounded-full text-xs font-medium border border-cyan-200 dark:border-cyan-700">
-                                React.js
-                            </span>
-                            <span className="px-3 py-1 bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-300 rounded-full text-xs font-medium border border-green-200 dark:border-green-700">
-                                Node.js
-                            </span>
-                            <span className="px-3 py-1 bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-300 rounded-full text-xs font-medium border border-purple-200 dark:border-purple-700">
-                                Next.js
-                            </span>
-                            <span className="px-3 py-1 bg-orange-100 dark:bg-orange-900/30 text-orange-700 dark:text-orange-300 rounded-full text-xs font-medium border border-orange-200 dark:border-orange-700">
-                                MySQL
-                            </span>
-                        </div>
-                    </div>
-
-                    {/* Social + Tech Icons */}
-
-
-                </div>
-
-                {/* Right Section - Image */}
-                <div className="md:w-1/2 flex justify-center order-1 md:order-2">
-                    <div className="relative group">
-                        {/* Background Effect */}
-                        <div className="absolute inset-0 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full blur-lg group-hover:blur-xl transition-all duration-500 opacity-30 group-hover:opacity-50 animate-pulse"></div>
-
-                        {/* Profile Image */}
-                        <img
-                            src={pic}
-                            className="relative rounded-full w-74 h-74 md:w-96 md:h-96 object-cover shadow-2xl border-4 border-white dark:border-gray-800 transition-all duration-500 transform group-hover:scale-105 group-hover:rotate-2 z-10"
-                            alt="Vikash Chaudhary - Full Stack Developer"
-                        />
-
-
-                    </div>
-                </div>
+            <div className="flex items-center gap-2 text-lg sm:text-2xl font-semibold text-slate-200 min-h-[2.25rem]">
+              <FaCode className="text-cyan-400 shrink-0" />
+              <ReactTyped
+                className="text-cyan-300 font-mono"
+                strings={PROFILE.typedRoles}
+                typeSpeed={55}
+                backSpeed={35}
+                backDelay={1400}
+                loop
+                cursorChar="_"
+              />
             </div>
+          </div>
 
-            {/* Divider */}
-            <div className="mt-12 md:mt-16 animate-fade-in">
-                <div className="h-px bg-gradient-to-r from-transparent via-gray-300 dark:via-gray-600 to-transparent"></div>
+          {/* Professional Summary */}
+          <p className="text-slate-300/90 text-sm sm:text-base lg:text-lg leading-relaxed max-w-2xl">
+            {PROFILE.summary}
+          </p>
+
+          {/* Highlight Metrics */}
+          <div className="grid grid-cols-3 gap-3 sm:gap-4 max-w-xl pt-1">
+            {PROFILE.highlights.map((item) => (
+              <div
+                key={item.label}
+                className="rounded-xl bg-slate-900/70 border border-slate-800/90 p-3 sm:p-4 backdrop-blur-md hover:border-cyan-500/40 transition-colors duration-300"
+              >
+                <div className="text-base sm:text-xl font-bold text-white">
+                  {item.value}
+                </div>
+                <div className="text-[11px] sm:text-xs text-slate-400 mt-0.5">
+                  {item.label}
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* CTA Buttons & Social Links */}
+          <div className="flex flex-wrap items-center gap-4 pt-2">
+            <button
+              type="button"
+              onClick={() => scrollTo("PROJECTS")}
+              className="group inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-sm sm:text-base bg-gradient-to-r from-cyan-500 to-indigo-600 text-white shadow-lg shadow-cyan-500/25 hover:shadow-cyan-400/40 hover:-translate-y-0.5 transition-all duration-300"
+            >
+              View Projects
+              <FaArrowRight className="text-xs group-hover:translate-x-1 transition-transform" />
+            </button>
+
+            <button
+              type="button"
+              onClick={() => scrollTo("CONTACTS")}
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-sm sm:text-base bg-slate-900/80 text-slate-200 border border-slate-700 hover:border-cyan-400/60 hover:text-cyan-300 hover:-translate-y-0.5 transition-all duration-300"
+            >
+              Contact Me
+            </button>
+
+            <div className="flex items-center gap-2.5 ml-1">
+              <a
+                href={PROFILE.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn"
+                className="p-3 rounded-xl bg-slate-900/80 border border-slate-800 text-slate-300 hover:text-cyan-300 hover:border-cyan-500/50 hover:-translate-y-0.5 transition-all duration-300"
+              >
+                <FaLinkedin size={18} />
+              </a>
+              <a
+                href={PROFILE.gitlab}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitLab"
+                className="p-3 rounded-xl bg-slate-900/80 border border-slate-800 text-slate-300 hover:text-orange-400 hover:border-orange-500/50 hover:-translate-y-0.5 transition-all duration-300"
+              >
+                <FaGitlab size={18} />
+              </a>
+              <a
+                href={PROFILE.emailHref}
+                aria-label="Email"
+                className="p-3 rounded-xl bg-slate-900/80 border border-slate-800 text-slate-300 hover:text-indigo-300 hover:border-indigo-500/50 hover:-translate-y-0.5 transition-all duration-300"
+              >
+                <FaEnvelope size={18} />
+              </a>
+              <a
+                href={PROFILE.phoneHref}
+                aria-label="Phone"
+                className="p-3 rounded-xl bg-slate-900/80 border border-slate-800 text-slate-300 hover:text-emerald-300 hover:border-emerald-500/50 hover:-translate-y-0.5 transition-all duration-300"
+              >
+                <FaPhoneAlt size={16} />
+              </a>
             </div>
+          </div>
 
-            {/* Custom CSS for Animations */}
-            <style jsx>{`
-                @keyframes fade-in-up {
-                    from {
-                        opacity: 0;
-                        transform: translateY(30px);
-                    }
-                    to {
-                        opacity: 1;
-                        transform: translateY(0);
-                    }
-                }
-                .animate-fade-in-up {
-                    animation: fade-in-up 0.8s ease-out forwards;
-                }
-                .animation-delay-200 {
-                    animation-delay: 0.2s;
-                    opacity: 0;
-                }
-                .animation-delay-400 {
-                    animation-delay: 0.4s;
-                    opacity: 0;
-                }
-                .animation-delay-600 {
-                    animation-delay: 0.6s;
-                    opacity: 0;
-                }
-                .animation-delay-800 {
-                    animation-delay: 0.8s;
-                    opacity: 0;
-                }
-                .animation-delay-1000 {
-                    animation-delay: 1s;
-                    opacity: 0;
-                }
-                .text-gradient {
-                    background-size: 200% 200%;
-                    animation: gradient-shift 3s ease infinite;
-                }
-                @keyframes gradient-shift {
-                    0% { background-position: 0% 50%; }
-                    50% { background-position: 100% 50%; }
-                    100% { background-position: 0% 50%; }
-                }
-            `}</style>
-        </section>
-    )
+          {/* Core Tech Badges */}
+          <div className="flex flex-wrap gap-2 pt-2">
+            {HERO_STACK.map((tech) => (
+              <span
+                key={tech}
+                className="px-3 py-1 rounded-full text-xs font-mono bg-slate-900/90 text-cyan-300/90 border border-slate-800 hover:border-cyan-500/40 transition-colors"
+              >
+                {tech}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        {/* Right Hero Column - Generated PNG Illustration */}
+        <div className="lg:col-span-5 flex justify-center order-1 lg:order-2">
+          <div className="relative w-full max-w-[430px] sm:max-w-[480px] aspect-square flex items-center justify-center group">
+            {/* Ambient animated glow */}
+            <div className="absolute inset-6 rounded-full bg-gradient-to-tr from-cyan-500/25 via-indigo-500/20 to-purple-500/25 blur-3xl animate-pulse-soft pointer-events-none" />
+
+            {/* Subtle rotating outer accent ring */}
+            <div className="absolute inset-4 rounded-full border border-dashed border-cyan-500/20 animate-spin-slow pointer-events-none" />
+
+            {/* Generated Transparent PNG */}
+            <img
+              src="/hero-dev.png"
+              alt="Vikash Kumar — Full-Stack Developer Workspace Illustration"
+              loading="eager"
+              decoding="async"
+              className="relative z-10 w-full h-full object-contain drop-shadow-[0_20px_50px_rgba(34,211,238,0.18)] animate-float transition-transform duration-500 group-hover:scale-[1.03]"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+  );
 }

@@ -1,73 +1,125 @@
-import React from 'react';
+import {
+  FaGraduationCap,
+  FaLayerGroup,
+  FaServer,
+  FaDatabase,
+} from "react-icons/fa";
+import Reveal from "./Reveal";
+import { EDUCATION, PROFILE } from "../data/portfolioData";
 
-const About = () => {
+const PILLARS = [
+  {
+    icon: FaLayerGroup,
+    title: "Frontend Engineering",
+    desc: "Responsive, dynamic UIs built with React.js, Next.js, JavaScript, AJAX, and jQuery.",
+    accent: "text-cyan-400 bg-cyan-500/10 border-cyan-500/20",
+  },
+  {
+    icon: FaServer,
+    title: "Backend & REST APIs",
+    desc: "Scalable business logic, RBAC, and scheduled cron engines using Node.js and PHP (Laravel).",
+    accent: "text-indigo-400 bg-indigo-500/10 border-indigo-500/20",
+  },
+  {
+    icon: FaDatabase,
+    title: "Database Architecture",
+    desc: "Optimized MySQL schemas, biometric data ingestion, and MS SQL Server stored procedures.",
+    accent: "text-purple-400 bg-purple-500/10 border-purple-500/20",
+  },
+];
+
+export default function About() {
   return (
-    <section id="ABOUT" className='max-w-screen-2xl container mx-auto px-4 md:px-20 py-4'>
-      <h1 className='text-2xl md:text-3xl font-bold mb-4 md:mb-6 text-gray-800 border-l-4 border-blue-500 pl-3 md:pl-4'>
-        About
-      </h1>
-      
-      <div className='bg-gray-50 rounded-lg p-4 md:p-6 shadow-sm mb-6'>
-        <p className='text-gray-700 text-base md:text-lg leading-relaxed'>
-          "Hello, my name is <span className='font-semibold text-blue-600'>Vikas Kumar</span>, and I am from <span className='font-semibold'>Ghaziabad</span>. I have completed my <span className='font-semibold'>Polytechnic</span> studies and am currently pursuing my <span className='font-semibold'>Bachelor's in Technology (B.Tech)</span>. I am passionate about learning new technologies and growing my skills in the field of engineering and development."
-        </p>
+    <section
+      id="ABOUT"
+      className="max-w-screen-2xl mx-auto px-5 sm:px-8 lg:px-16 py-14 md:py-20"
+    >
+      <Reveal>
+        <div className="mb-10">
+          <span className="text-xs font-mono uppercase tracking-widest text-cyan-400">
+            01. Overview &amp; Academics
+          </span>
+          <h2 className="text-2xl sm:text-4xl font-bold text-white mt-2">
+            About <span className="text-cyan-400">Me</span>
+          </h2>
+        </div>
+      </Reveal>
+
+      {/* Summary Glass Card */}
+      <Reveal delay={80}>
+        <div className="rounded-2xl bg-slate-900/60 border border-slate-800/80 backdrop-blur-xl p-6 sm:p-8 shadow-xl mb-10 hover:border-slate-700 transition-colors">
+          <p className="text-slate-300 text-base sm:text-lg leading-relaxed">
+            I&apos;m <span className="text-white font-semibold">{PROFILE.name}</span>, a{" "}
+            <span className="text-cyan-300 font-semibold">{PROFILE.title}</span> with{" "}
+            <span className="text-white font-semibold">{PROFILE.experienceYears}</span> of hands-on
+            industry experience engineering enterprise ERP, CRM, and HR platforms. I focus on clean
+            architecture, high-throughput SQL workflows, secure role-based access control, and
+            intuitive user interfaces.
+          </p>
+        </div>
+      </Reveal>
+
+      {/* Core Pillars */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-14">
+        {PILLARS.map((pillar, index) => {
+          const Icon = pillar.icon;
+          return (
+            <Reveal key={pillar.title} delay={120 + index * 90}>
+              <div className="h-full rounded-2xl bg-slate-900/50 border border-slate-800/80 p-6 hover:border-cyan-500/40 hover:-translate-y-1 transition-all duration-300">
+                <div
+                  className={`inline-flex p-3 rounded-xl border mb-4 ${pillar.accent}`}
+                >
+                  <Icon className="text-xl" />
+                </div>
+                <h3 className="text-lg font-bold text-white mb-2">
+                  {pillar.title}
+                </h3>
+                <p className="text-sm text-slate-400 leading-relaxed">
+                  {pillar.desc}
+                </p>
+              </div>
+            </Reveal>
+          );
+        })}
       </div>
-      
-      <h2 className='text-blue-500 font-bold text-xl md:text-2xl mb-4 flex items-center'>
-        <span className='w-2 h-2 md:w-3 md:h-3 bg-blue-500 rounded-full mr-2'></span>
-        [Education & Training]
-      </h2>
-      
-      <ul className="space-y-4 md:space-y-6">
-        <li className='bg-white p-4 md:p-5 rounded-lg shadow-sm border-l-4 border-yellow-400'>
-          <strong className='text-yellow-600 font-bold text-base md:text-lg'>10th and 12th from JS Inter College, Aligarh :</strong>
-          <br className="hidden md:block" />
-          <p className='text-gray-700 text-sm md:text-base mt-2'>
-            Completing your 10th and 12th exams from JS Inter College means you have a solid foundation, which is typically required to pursue higher education like a Polytechnic or B.Tech. Depending on your stream in 12th, your options will differ:
-          </p>
-          <ul className="list-disc pl-4 md:pl-6 mt-2 space-y-1">
-            <li className='text-gray-700 text-sm md:text-base'>
-              If you completed <strong className='text-green-600'>Science with Mathematics</strong> in 12th, you are eligible for engineering-related courses like Polytechnic and B.Tech.
-            </li>
-          </ul>
-        </li>
 
-        <li className='bg-white p-4 md:p-5 rounded-lg shadow-sm border-l-4 border-yellow-400'>
-          <strong className='text-yellow-600 font-bold text-base md:text-lg'>Polytechnic (Completed in 2024) :</strong>
-          <br className="hidden md:block" />
-          <p className='text-gray-700 text-sm md:text-base mt-2'>
-            Polytechnic courses typically offer practical skills in technical fields such as engineering, computer science, and electronics. These are generally 3-year diploma programs that give foundational knowledge in engineering. After completing the Polytechnic, you might get a diploma, which could help you gain entry-level jobs or bridge the gap to a full engineering degree like B.Tech.
-          </p>
-        </li>
+      {/* Education Timeline */}
+      <Reveal delay={150}>
+        <div className="flex items-center gap-3 mb-6">
+          <div className="p-2.5 rounded-xl bg-cyan-500/10 border border-cyan-500/20 text-cyan-400">
+            <FaGraduationCap className="text-xl" />
+          </div>
+          <h3 className="text-xl sm:text-2xl font-bold text-white">
+            Education
+          </h3>
+        </div>
+      </Reveal>
 
-        <li className='bg-white p-4 md:p-5 rounded-lg shadow-sm border-l-4 border-yellow-400'>
-          <strong className='text-yellow-600 font-bold text-base md:text-lg'>Full Stack Development Course from Ducat :</strong>
-          <br className="hidden md:block" />
-          <p className='text-gray-700 text-sm md:text-base mt-2'>
-            Full Stack Development refers to the skill of handling both front-end (user interface) and back-end (server-side) development of web applications. This program can teach skills like:
-          </p>
-          <ul className="list-disc pl-4 md:pl-6 mt-2 space-y-1">
-            <li className='text-gray-700 text-sm md:text-base'><strong>Frontend:</strong> HTML, CSS, JavaScript, React.js</li>
-            <li className='text-gray-700 text-sm md:text-base'><strong>Backend:</strong> Node.js, PHP, databases (MySQL)</li>
-            <li className='text-gray-700 text-sm md:text-base'><strong>Version control</strong> (Git), Deployment, and Cloud services</li>
-          </ul>
-          <p className='text-gray-700 text-sm md:text-base mt-2'>
-            This course is aimed at both beginners and people looking to enhance their coding skills, helping you build real-world projects and prepare for a career in software development.
-          </p>
-        </li>
-
-        <li className='bg-white p-4 md:p-5 rounded-lg shadow-sm border-l-4 border-yellow-400'>
-          <strong className='text-yellow-600 font-bold text-base md:text-lg'>Pursuing B.Tech (CS) :</strong>
-          <br className="hidden md:block" />
-          <p className='text-gray-700 text-sm md:text-base mt-2'>
-            A B.Tech (Bachelor of Technology) is a 4-year undergraduate degree in engineering or technology. It provides in-depth knowledge of subjects related to your chosen field <span className='font-semibold text-red-600'>Computer Science</span>. If you've completed your Polytechnic, you can go for <strong>Lateral Entry</strong> to the 2nd year of a B.Tech program, saving one year compared to the standard route.
-          </p>
-        </li>
-      </ul>
-
-      <hr className='border-gray-300 mt-6 md:mt-8' />
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {EDUCATION.map((edu, index) => (
+          <Reveal key={edu.id} delay={180 + index * 100}>
+            <div className="relative h-full rounded-2xl bg-slate-900/60 border border-slate-800/90 p-6 hover:border-indigo-500/40 transition-all duration-300 group">
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <span className="text-xs font-mono px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-300 border border-indigo-500/25">
+                  {edu.period}
+                </span>
+                <span
+                  className={`text-xs font-semibold px-3 py-1 rounded-full border ${edu.status === "Ongoing"
+                    ? "bg-emerald-500/10 text-emerald-300 border-emerald-500/30"
+                    : "bg-cyan-500/10 text-cyan-300 border-cyan-500/30"
+                    }`}
+                >
+                  {edu.score}
+                </span>
+              </div>
+              <h4 className="text-base sm:text-lg font-bold text-white group-hover:text-cyan-300 transition-colors">
+                {edu.degree}
+              </h4>
+              <p className="text-sm text-slate-400 mt-2">{edu.institution}</p>
+            </div>
+          </Reveal>
+        ))}
+      </div>
     </section>
   );
-};
-
-export default About;
+}

@@ -1,109 +1,87 @@
-import React from 'react';
-import { FaGithub, FaLinkedin, FaInstagramSquare, FaEnvelope, FaHeart, FaCode } from 'react-icons/fa';
+import {
+  FaGitlab,
+  FaLinkedin,
+  FaEnvelope,
+  FaPhoneAlt,
+  FaArrowUp,
+  FaCode,
+} from "react-icons/fa";
+import { PROFILE } from "../data/portfolioData";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
-  
+
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
   return (
-    <footer className="bg-gradient-to-r from-gray-900 to-gray-800 text-white">
-      <div className="py-12">
-        <div className="max-w-screen-2xl container mx-auto px-4 md:px-20">
-          <div className="flex flex-col md:flex-row justify-between items-center space-y-8 md:space-y-0">
-            
-            {/* Company Info */}
-            <div className="text-center md:text-left space-y-4">
-              <div className="flex items-center justify-center md:justify-start space-x-2">
-                <FaCode className="text-red-500 text-xl" />
-                <h2 className="font-bold text-2xl bg-gradient-to-r from-red-500 to-orange-500 bg-clip-text text-transparent">
-                  Software Developer
-                </h2>
-              </div>
-              <p className="text-gray-300 max-w-md">
-                Innovative software solutions for modern businesses. Transforming ideas into digital reality.
-              </p>
-            
+    <footer className="border-t border-slate-800/80 bg-[#050811]">
+      <div className="max-w-screen-2xl mx-auto px-5 sm:px-8 lg:px-16 py-10">
+        <div className="flex flex-col md:flex-row items-center justify-between gap-6">
+          <div className="text-center md:text-left space-y-1.5">
+            <div className="inline-flex items-center gap-2">
+              <FaCode className="text-cyan-400" />
+              <span className="font-bold text-lg text-white">
+                {PROFILE.name}
+              </span>
+              <span className="text-xs font-mono text-cyan-400">
+                • {PROFILE.title}
+              </span>
             </div>
-
-            {/* Social Links & Contact */}
-            <div className="space-y-6">
-              <div className="space-y-3 text-center md:text-right">
-                <ul className="flex items-center justify-center md:justify-end space-x-5">
-                  {/* GitHub */}
-                  <li>
-                    <a
-                      href="https://gitlab.com/vk643478"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center justify-center w-12 h-12 rounded-full bg-gray-800 hover:bg-gray-700 transition-all duration-300 transform hover:scale-110 shadow-lg"
-                      aria-label="GitHub Profile" 
-                    >
-                      <FaGithub className="text-xl" />
-                    </a>
-                  </li>
-
-                  {/* LinkedIn */}
-                  <li>
-                    <a
-                      href="https://www.linkedin.com/in/vikash-chaudhary-3b3926285/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center justify-center w-12 h-12 rounded-full bg-blue-900 hover:bg-blue-800 transition-all duration-300 transform hover:scale-110 shadow-lg"
-                      aria-label="LinkedIn Profile"
-                    >
-                      <FaLinkedin className="text-xl" />
-                    </a>
-                  </li>
-
-                  {/* Instagram */}
-                  <li>
-                    <a
-                      href="https://www.instagram.com/yourusername/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center justify-center w-12 h-12 rounded-full bg-pink-700 hover:bg-pink-600 transition-all duration-300 transform hover:scale-110 shadow-lg"
-                      aria-label="Instagram Profile"
-                    >
-                      <FaInstagramSquare className="text-xl" />
-                    </a>
-                  </li>
-
-                  {/* Email */}
-                  <li>
-                    <a 
-                      href="mailto:vk643478@gmail.com"
-                      className="flex items-center justify-center w-12 h-12 rounded-full bg-red-700 hover:bg-red-600 transition-all duration-300 transform hover:scale-110 shadow-lg"
-                      aria-label="Send Email"
-                    >
-                      <FaEnvelope className="text-xl" />
-                    </a>
-                  </li>
-                </ul>
-              </div>
-
-              {/* Supportive Partner */}
-              <div className="text-center md:text-right">
-                <p className="text-gray-300">
-                  Supportive Partner: 
-                  <strong className="text-red-400 ml-1">Er. Mohit.CH</strong>
-                </p>
-                <div className="flex items-center justify-center md:justify-end mt-2 text-sm text-gray-400">
-                  <span>Made with</span>
-                  <FaHeart className="text-red-500 mx-1" />
-                  <span>by Vikash Chaudhary</span>
-                </div>
-              </div>
-            </div>
-          </div>
-          
-          {/* Bottom Border */}
-          <div className="mt-10 pt-6 border-t border-gray-700 flex flex-col md:flex-row justify-between items-center text-center space-y-3 md:space-y-0">
-            <p className="text-gray-400 text-sm">
-              Transforming businesses through innovative technology solutions.
-            </p>
-            <p className="text-gray-400 text-sm">
-              Ready to start your project? <a href="mailto:vk643478@gmail.com" className="text-red-400 hover:text-red-300 transition-colors">Get in touch</a>
+            <p className="text-xs sm:text-sm text-slate-400">
+              Building scalable full-stack web applications with React.js,
+              Next.js, Node.js, Laravel &amp; SQL.
             </p>
           </div>
+
+          <div className="flex items-center gap-3">
+            <a
+              href={PROFILE.gitlab}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitLab Profile"
+              className="p-2.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 hover:text-orange-400 hover:border-orange-500/40 transition-all"
+            >
+              <FaGitlab size={17} />
+            </a>
+            <a
+              href={PROFILE.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn Profile"
+              className="p-2.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 hover:text-cyan-400 hover:border-cyan-500/40 transition-all"
+            >
+              <FaLinkedin size={17} />
+            </a>
+            <a
+              href={PROFILE.emailHref}
+              aria-label="Email"
+              className="p-2.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 hover:text-indigo-400 hover:border-indigo-500/40 transition-all"
+            >
+              <FaEnvelope size={17} />
+            </a>
+            <a
+              href={PROFILE.phoneHref}
+              aria-label="Phone"
+              className="p-2.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 hover:text-emerald-400 hover:border-emerald-500/40 transition-all"
+            >
+              <FaPhoneAlt size={15} />
+            </a>
+            <button
+              type="button"
+              onClick={scrollToTop}
+              aria-label="Back to top"
+              className="ml-2 p-2.5 rounded-xl bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 hover:bg-cyan-500/20 transition-all"
+            >
+              <FaArrowUp size={15} />
+            </button>
+          </div>
+        </div>
+
+        <div className="mt-8 pt-6 border-t border-slate-800/70 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+          <p>© {currentYear} {PROFILE.name}. All rights reserved.</p>
+          <p>{PROFILE.phone} • {PROFILE.email}</p>
         </div>
       </div>
     </footer>
