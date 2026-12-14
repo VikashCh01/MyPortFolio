@@ -1,8 +1,11 @@
+/* eslint-disable react/prop-types */
 import {
   FaGraduationCap,
   FaLayerGroup,
   FaServer,
   FaDatabase,
+  FaDownload,
+  FaFileAlt,
 } from "react-icons/fa";
 import Reveal from "./Reveal";
 import { EDUCATION, PROFILE } from "../data/portfolioData";
@@ -28,18 +31,18 @@ const PILLARS = [
   },
 ];
 
-export default function About() {
+export default function About({ onOpenResume }) {
   return (
     <section
       id="ABOUT"
-      className="max-w-screen-2xl mx-auto px-5 sm:px-8 lg:px-16 py-14 md:py-20"
+      className="max-w-screen-2xl mx-auto px-5 sm:px-8 lg:px-16 py-8 md:py-10"
     >
       <Reveal>
-        <div className="mb-10">
+        <div className="mb-6">
           <span className="text-xs font-mono uppercase tracking-widest text-cyan-400">
             01. Overview &amp; Academics
           </span>
-          <h2 className="text-2xl sm:text-4xl font-bold text-white mt-2">
+          <h2 className="text-2xl sm:text-4xl font-bold text-white mt-1.5">
             About <span className="text-cyan-400">Me</span>
           </h2>
         </div>
@@ -47,20 +50,40 @@ export default function About() {
 
       {/* Summary Glass Card */}
       <Reveal delay={80}>
-        <div className="rounded-2xl bg-slate-900/60 border border-slate-800/80 backdrop-blur-xl p-6 sm:p-8 shadow-xl mb-10 hover:border-slate-700 transition-colors">
-          <p className="text-slate-300 text-base sm:text-lg leading-relaxed">
-            I&apos;m <span className="text-white font-semibold">{PROFILE.name}</span>, a{" "}
-            <span className="text-cyan-300 font-semibold">{PROFILE.title}</span> with{" "}
-            <span className="text-white font-semibold">{PROFILE.experienceYears}</span> of hands-on
-            industry experience engineering enterprise ERP, CRM, and HR platforms. I focus on clean
-            architecture, high-throughput SQL workflows, secure role-based access control, and
-            intuitive user interfaces.
-          </p>
+        <div className="rounded-2xl bg-slate-900/60 border border-slate-800/80 backdrop-blur-xl p-5 sm:p-7 shadow-xl mb-6 hover:border-cyan-500/30 hover:shadow-[0_0_35px_rgba(34,211,238,0.08)] transition-all duration-300">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <p className="text-slate-300 text-base sm:text-lg leading-relaxed max-w-3xl">
+              I&apos;m <span className="text-white font-semibold">{PROFILE.name}</span>, a{" "}
+              <span className="text-cyan-300 font-semibold">{PROFILE.title}</span> with{" "}
+              <span className="text-white font-semibold">{PROFILE.experienceYears}</span> of hands-on
+              industry experience engineering enterprise ERP, CRM, and HR platforms. I focus on clean
+              architecture, high-throughput SQL workflows, secure role-based access control, and
+              intuitive user interfaces.
+            </p>
+            <div className="flex flex-wrap sm:flex-nowrap items-center gap-3 shrink-0">
+              <button
+                type="button"
+                onClick={onOpenResume}
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium bg-slate-950/80 text-cyan-300 border border-cyan-500/35 hover:border-cyan-400/70 hover:bg-cyan-500/10 transition-all"
+              >
+                <FaFileAlt className="text-xs" />
+                View Resume
+              </button>
+              <a
+                href={PROFILE.resumeUrl}
+                download={PROFILE.resumeFileName}
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-gradient-to-r from-cyan-500 to-indigo-600 text-white shadow-lg shadow-cyan-500/20 hover:shadow-cyan-400/40 hover:-translate-y-0.5 transition-all"
+              >
+                <FaDownload className="text-xs" />
+                Download PDF
+              </a>
+            </div>
+          </div>
         </div>
       </Reveal>
 
       {/* Core Pillars */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-14">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
         {PILLARS.map((pillar, index) => {
           const Icon = pillar.icon;
           return (
@@ -85,7 +108,7 @@ export default function About() {
 
       {/* Education Timeline */}
       <Reveal delay={150}>
-        <div className="flex items-center gap-3 mb-6">
+        <div className="flex items-center gap-3 mb-4">
           <div className="p-2.5 rounded-xl bg-cyan-500/10 border border-cyan-500/20 text-cyan-400">
             <FaGraduationCap className="text-xl" />
           </div>

@@ -1,3 +1,4 @@
+/* eslint-disable react/prop-types */
 import {
   FaGitlab,
   FaLinkedin,
@@ -5,13 +6,15 @@ import {
   FaPhoneAlt,
   FaArrowRight,
   FaCode,
+  FaDownload,
+  FaFileAlt,
 } from "react-icons/fa";
 import { ReactTyped } from "react-typed";
 import { PROFILE } from "../data/portfolioData";
 
 const HERO_STACK = ["React.js", "Next.js", "Node.js", "PHP (Laravel)", "MySQL", "MS SQL"];
 
-export default function Home() {
+export default function Home({ onOpenResume }) {
   const scrollTo = (id) => {
     const el = document.getElementById(id);
     if (el) {
@@ -22,11 +25,11 @@ export default function Home() {
   return (
     <section
       id="HOME"
-      className="relative overflow-hidden max-w-screen-2xl mx-auto px-5 sm:px-8 lg:px-16 pt-10 pb-16 md:pt-14 md:pb-24"
+      className="relative overflow-hidden max-w-screen-2xl mx-auto px-5 sm:px-8 lg:px-16 pt-6 pb-8 md:pt-8 md:pb-10"
     >
-      <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-10 lg:gap-12">
+      <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-8 lg:gap-10">
         {/* Left Hero Column */}
-        <div className="lg:col-span-7 space-y-6 order-2 lg:order-1">
+        <div className="lg:col-span-6 space-y-5 order-2 lg:order-1">
           {/* Availability Pill */}
           <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-slate-900/80 border border-slate-700/80 backdrop-blur-md shadow-sm">
             <span className="relative flex h-2.5 w-2.5">
@@ -82,25 +85,35 @@ export default function Home() {
           </div>
 
           {/* CTA Buttons & Social Links */}
-          <div className="flex flex-wrap items-center gap-4 pt-2">
+          <div className="flex flex-wrap items-center gap-3 pt-2">
+            <a
+              href={PROFILE.resumeUrl}
+              download={PROFILE.resumeFileName}
+              className="group inline-flex items-center gap-2 px-5 py-3 rounded-xl font-semibold text-sm sm:text-base bg-gradient-to-r from-cyan-500 to-indigo-600 text-white shadow-lg shadow-cyan-500/25 hover:shadow-cyan-400/40 hover:-translate-y-0.5 transition-all duration-300"
+            >
+              <FaDownload className="text-xs group-hover:translate-y-0.5 transition-transform" />
+              Download Resume
+            </a>
+
+            <button
+              type="button"
+              onClick={onOpenResume}
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl font-semibold text-sm sm:text-base bg-slate-900/85 text-cyan-300 border border-cyan-500/35 hover:border-cyan-400/70 hover:bg-cyan-500/10 hover:-translate-y-0.5 transition-all duration-300"
+            >
+              <FaFileAlt className="text-xs" />
+              View Resume
+            </button>
+
             <button
               type="button"
               onClick={() => scrollTo("PROJECTS")}
-              className="group inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-sm sm:text-base bg-gradient-to-r from-cyan-500 to-indigo-600 text-white shadow-lg shadow-cyan-500/25 hover:shadow-cyan-400/40 hover:-translate-y-0.5 transition-all duration-300"
+              className="group inline-flex items-center gap-2 px-5 py-3 rounded-xl font-semibold text-sm sm:text-base bg-slate-900/80 text-slate-200 border border-slate-700 hover:border-indigo-400/60 hover:text-white hover:-translate-y-0.5 transition-all duration-300"
             >
-              View Projects
+              Projects
               <FaArrowRight className="text-xs group-hover:translate-x-1 transition-transform" />
             </button>
 
-            <button
-              type="button"
-              onClick={() => scrollTo("CONTACTS")}
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-sm sm:text-base bg-slate-900/80 text-slate-200 border border-slate-700 hover:border-cyan-400/60 hover:text-cyan-300 hover:-translate-y-0.5 transition-all duration-300"
-            >
-              Contact Me
-            </button>
-
-            <div className="flex items-center gap-2.5 ml-1">
+            <div className="flex items-center gap-2 ml-0 sm:ml-1">
               <a
                 href={PROFILE.linkedin}
                 target="_blank"
@@ -150,13 +163,13 @@ export default function Home() {
         </div>
 
         {/* Right Hero Column - Generated PNG Illustration */}
-        <div className="lg:col-span-5 flex justify-center order-1 lg:order-2">
-          <div className="relative w-full max-w-[430px] sm:max-w-[480px] aspect-square flex items-center justify-center group">
+        <div className="lg:col-span-6 flex justify-center order-1 lg:order-2">
+          <div className="relative w-full max-w-[460px] sm:max-w-[540px] lg:max-w-[600px] aspect-square flex items-center justify-center group">
             {/* Ambient animated glow */}
-            <div className="absolute inset-6 rounded-full bg-gradient-to-tr from-cyan-500/25 via-indigo-500/20 to-purple-500/25 blur-3xl animate-pulse-soft pointer-events-none" />
+            <div className="absolute inset-4 rounded-full bg-gradient-to-tr from-cyan-500/25 via-indigo-500/20 to-purple-500/25 blur-3xl animate-pulse-soft pointer-events-none" />
 
             {/* Subtle rotating outer accent ring */}
-            <div className="absolute inset-4 rounded-full border border-dashed border-cyan-500/20 animate-spin-slow pointer-events-none" />
+            <div className="absolute inset-2 rounded-full border border-dashed border-cyan-500/20 animate-spin-slow pointer-events-none" />
 
             {/* Generated Transparent PNG */}
             <img
@@ -164,7 +177,8 @@ export default function Home() {
               alt="Vikash Kumar — Full-Stack Developer Workspace Illustration"
               loading="eager"
               decoding="async"
-              className="relative z-10 w-full h-full object-contain drop-shadow-[0_20px_50px_rgba(34,211,238,0.18)] animate-float transition-transform duration-500 group-hover:scale-[1.03]"
+              fetchPriority="high"
+              className="relative z-10 w-full h-full object-contain drop-shadow-[0_20px_50px_rgba(34,211,238,0.2)] animate-float transition-transform duration-500 group-hover:scale-[1.03]"
             />
           </div>
         </div>

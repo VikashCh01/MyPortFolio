@@ -16,6 +16,8 @@ export const PROFILE = {
   gitlab: "https://gitlab.com/vk643478",
   location: "Noida / Ghaziabad, India",
   experienceYears: "2+ Years",
+  resumeUrl: "/Vikash_Kumar_Resume.pdf",
+  resumeFileName: "Vikash_Kumar_Resume.pdf",
   summary:
     "Full-Stack Developer with 2+ years of experience building scalable web applications using React.js, Next.js, Node.js, PHP (Laravel), and MySQL. Proficient in both frontend and backend development, REST API integration, and responsive UI design.",
   highlights: [
@@ -152,4 +154,12 @@ export const EDUCATION = [
     score: "72%",
     status: "Completed",
   },
+];
+
+export const RESUME_SKILL_GROUPS = [
+  { label: "Frontend", items: "HTML5, CSS3, JavaScript, jQuery, AJAX, React.js, Next.js" },
+  { label: "Backend", items: "Node.js, PHP, Laravel, CodeIgniter" },
+  { label: "Database", items: "MySQL, MS SQL" },
+  { label: "Tools & IDEs", items: "VS Code, Postman, Git, GitHub, GitLab" },
+  { label: "Concepts", items: "REST APIs, JSON, MVC Architecture, Responsive Design" },
 ];

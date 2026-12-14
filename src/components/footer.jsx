@@ -1,3 +1,4 @@
+/* eslint-disable react/prop-types */
 import {
   FaGitlab,
   FaLinkedin,
@@ -5,10 +6,12 @@ import {
   FaPhoneAlt,
   FaArrowUp,
   FaCode,
+  FaDownload,
+  FaFileAlt,
 } from "react-icons/fa";
 import { PROFILE } from "../data/portfolioData";
 
-export default function Footer() {
+export default function Footer({ onOpenResume }) {
   const currentYear = new Date().getFullYear();
 
   const scrollToTop = () => {
@@ -17,8 +20,8 @@ export default function Footer() {
 
   return (
     <footer className="border-t border-slate-800/80 bg-[#050811]">
-      <div className="max-w-screen-2xl mx-auto px-5 sm:px-8 lg:px-16 py-10">
-        <div className="flex flex-col md:flex-row items-center justify-between gap-6">
+      <div className="max-w-screen-2xl mx-auto px-5 sm:px-8 lg:px-16 py-7">
+        <div className="flex flex-col md:flex-row items-center justify-between gap-5">
           <div className="text-center md:text-left space-y-1.5">
             <div className="inline-flex items-center gap-2">
               <FaCode className="text-cyan-400" />
@@ -35,7 +38,21 @@ export default function Footer() {
             </p>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            <button
+              type="button"
+              onClick={onOpenResume}
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 text-xs font-medium text-cyan-300 hover:border-cyan-500/40 transition-all"
+            >
+              <FaFileAlt className="text-xs" /> View Resume
+            </button>
+            <a
+              href={PROFILE.resumeUrl}
+              download={PROFILE.resumeFileName}
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 text-xs font-medium text-emerald-300 hover:border-emerald-500/40 transition-all"
+            >
+              <FaDownload className="text-xs" /> Download PDF
+            </a>
             <a
               href={PROFILE.gitlab}
               target="_blank"
@@ -79,7 +96,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-8 pt-6 border-t border-slate-800/70 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+        <div className="mt-6 pt-5 border-t border-slate-800/70 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
           <p>© {currentYear} {PROFILE.name}. All rights reserved.</p>
           <p>{PROFILE.phone} • {PROFILE.email}</p>
         </div>

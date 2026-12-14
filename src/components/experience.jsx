@@ -6,21 +6,21 @@ export default function Experience() {
   return (
     <section
       id="EXPERIENCE"
-      className="max-w-screen-2xl mx-auto px-5 sm:px-8 lg:px-16 py-14 md:py-20 scroll-mt-24"
+      className="max-w-screen-2xl mx-auto px-5 sm:px-8 lg:px-16 py-8 md:py-10 scroll-mt-24"
     >
       <Reveal>
-        <div className="mb-12">
+        <div className="mb-7">
           <span className="text-xs font-mono uppercase tracking-widest text-cyan-400">
             04. Career Journey
           </span>
-          <h2 className="text-2xl sm:text-4xl font-bold text-white mt-2">
+          <h2 className="text-2xl sm:text-4xl font-bold text-white mt-1.5">
             Professional <span className="text-cyan-400">Experience</span>
           </h2>
         </div>
       </Reveal>
 
       {/* Vertical Timeline */}
-      <div className="relative pl-6 sm:pl-10 space-y-8 before:absolute before:left-2.5 sm:before:left-4 before:top-2 before:bottom-2 before:w-[2px] before:bg-gradient-to-b before:from-cyan-400 before:via-indigo-500 before:to-slate-800">
+      <div className="relative pl-6 sm:pl-10 space-y-6 before:absolute before:left-2.5 sm:before:left-4 before:top-2 before:bottom-2 before:w-[2px] before:bg-gradient-to-b before:from-cyan-400 before:via-indigo-500 before:to-slate-800">
         {EXPERIENCES.map((exp, index) => (
           <Reveal key={exp.id} delay={index * 140}>
             <div className="relative">

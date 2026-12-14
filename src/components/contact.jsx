@@ -9,6 +9,8 @@ import {
   FaClock,
   FaLinkedin,
   FaGitlab,
+  FaCopy,
+  FaCheck,
 } from "react-icons/fa";
 import Reveal from "./Reveal";
 import { PROFILE } from "../data/portfolioData";
@@ -24,6 +26,17 @@ export default function Contact() {
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [status, setStatus] = useState({ type: "", text: "" });
+  const [copiedField, setCopiedField] = useState("");
+
+  const copyValue = async (field, value) => {
+    try {
+      await navigator.clipboard.writeText(value);
+      setCopiedField(field);
+      setTimeout(() => setCopiedField(""), 1800);
+    } catch {
+      // Clipboard API unavailable
+    }
+  };
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -61,10 +74,10 @@ export default function Contact() {
   return (
     <section
       id="CONTACTS"
-      className="max-w-screen-2xl mx-auto px-5 sm:px-8 lg:px-16 py-14 md:py-20 scroll-mt-24"
+      className="max-w-screen-2xl mx-auto px-5 sm:px-8 lg:px-16 py-8 md:py-12 scroll-mt-24"
     >
       <Reveal>
-        <div className="text-center mb-12">
+        <div className="text-center mb-8">
           <span className="text-xs font-mono uppercase tracking-widest text-cyan-400">
             05. Get In Touch
           </span>
@@ -86,35 +99,49 @@ export default function Contact() {
               Direct Contact
             </h3>
 
-            <a
-              href={PROFILE.phoneHref}
-              className="flex items-center gap-4 p-3.5 rounded-xl bg-slate-950/70 border border-slate-800/80 hover:border-emerald-500/40 transition-colors group"
-            >
-              <div className="p-3 rounded-xl bg-emerald-500/10 text-emerald-400">
-                <FaPhoneAlt />
-              </div>
-              <div>
-                <p className="text-xs text-slate-400">Phone</p>
-                <p className="text-sm sm:text-base font-medium text-white group-hover:text-emerald-300 transition-colors">
-                  {PROFILE.phone}
-                </p>
-              </div>
-            </a>
+            <div className="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-slate-950/70 border border-slate-800/80 hover:border-emerald-500/40 transition-colors group">
+              <a href={PROFILE.phoneHref} className="flex items-center gap-4 min-w-0">
+                <div className="p-3 rounded-xl bg-emerald-500/10 text-emerald-400">
+                  <FaPhoneAlt />
+                </div>
+                <div>
+                  <p className="text-xs text-slate-400">Phone</p>
+                  <p className="text-sm sm:text-base font-medium text-white group-hover:text-emerald-300 transition-colors">
+                    {PROFILE.phone}
+                  </p>
+                </div>
+              </a>
+              <button
+                type="button"
+                onClick={() => copyValue("phone", PROFILE.phone)}
+                aria-label="Copy phone number"
+                className="p-2 rounded-lg bg-slate-900 border border-slate-800 text-slate-400 hover:text-emerald-300 hover:border-emerald-500/40 transition-colors shrink-0"
+              >
+                {copiedField === "phone" ? <FaCheck className="text-emerald-400 text-xs" /> : <FaCopy className="text-xs" />}
+              </button>
+            </div>
 
-            <a
-              href={PROFILE.emailHref}
-              className="flex items-center gap-4 p-3.5 rounded-xl bg-slate-950/70 border border-slate-800/80 hover:border-cyan-500/40 transition-colors group"
-            >
-              <div className="p-3 rounded-xl bg-cyan-500/10 text-cyan-400">
-                <FaEnvelope />
-              </div>
-              <div>
-                <p className="text-xs text-slate-400">Email</p>
-                <p className="text-sm sm:text-base font-medium text-white group-hover:text-cyan-300 transition-colors break-all">
-                  {PROFILE.email}
-                </p>
-              </div>
-            </a>
+            <div className="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-slate-950/70 border border-slate-800/80 hover:border-cyan-500/40 transition-colors group">
+              <a href={PROFILE.emailHref} className="flex items-center gap-4 min-w-0">
+                <div className="p-3 rounded-xl bg-cyan-500/10 text-cyan-400">
+                  <FaEnvelope />
+                </div>
+                <div className="min-w-0">
+                  <p className="text-xs text-slate-400">Email</p>
+                  <p className="text-sm sm:text-base font-medium text-white group-hover:text-cyan-300 transition-colors break-all">
+                    {PROFILE.email}
+                  </p>
+                </div>
+              </a>
+              <button
+                type="button"
+                onClick={() => copyValue("email", PROFILE.email)}
+                aria-label="Copy email address"
+                className="p-2 rounded-lg bg-slate-900 border border-slate-800 text-slate-400 hover:text-cyan-300 hover:border-cyan-500/40 transition-colors shrink-0"
+              >
+                {copiedField === "email" ? <FaCheck className="text-emerald-400 text-xs" /> : <FaCopy className="text-xs" />}
+              </button>
+            </div>
 
             <div className="flex items-center gap-4 p-3.5 rounded-xl bg-slate-950/70 border border-slate-800/80">
               <div className="p-3 rounded-xl bg-indigo-500/10 text-indigo-400">

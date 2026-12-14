@@ -1,6 +1,8 @@
+/* eslint-disable react/prop-types */
 import { useState, useEffect, useRef, useCallback } from "react";
 import { RiMenuAddFill } from "react-icons/ri";
 import { RxCross2 } from "react-icons/rx";
+import { FaDownload, FaFileAlt } from "react-icons/fa";
 import { PROFILE } from "../data/portfolioData";
 
 const NAV_ITEMS = [
@@ -12,7 +14,7 @@ const NAV_ITEMS = [
   { id: "CONTACTS", label: "Contact" },
 ];
 
-const Navbar = () => {
+const Navbar = ({ onOpenResume }) => {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeLink, setActiveLink] = useState("HOME");
   const [scrolled, setScrolled] = useState(false);
@@ -128,11 +130,20 @@ const Navbar = () => {
             })}
             <button
               type="button"
-              onClick={() => scrollToSection("CONTACTS")}
-              className="ml-3 px-4 py-2 rounded-lg text-sm font-semibold bg-gradient-to-r from-cyan-500 to-indigo-600 text-white shadow-lg shadow-cyan-500/20 hover:shadow-cyan-500/40 hover:-translate-y-0.5 transition-all duration-300"
+              onClick={onOpenResume}
+              className="ml-2 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-medium bg-slate-900/90 text-cyan-300 border border-cyan-500/30 hover:border-cyan-400/60 hover:bg-cyan-500/10 transition-all duration-300"
             >
-              Hire Me
+              <FaFileAlt className="text-xs" />
+              Resume
             </button>
+            <a
+              href={PROFILE.resumeUrl}
+              download={PROFILE.resumeFileName}
+              className="ml-2 inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-semibold bg-gradient-to-r from-cyan-500 to-indigo-600 text-white shadow-lg shadow-cyan-500/20 hover:shadow-cyan-500/40 hover:-translate-y-0.5 transition-all duration-300"
+            >
+              <FaDownload className="text-xs" />
+              Download CV
+            </a>
           </nav>
 
           {/* Mobile Toggle */}
@@ -172,6 +183,27 @@ const Navbar = () => {
               </button>
             );
           })}
+          <div className="grid grid-cols-2 gap-2.5 pt-2">
+            <button
+              type="button"
+              onClick={() => {
+                setMenuOpen(false);
+                onOpenResume();
+              }}
+              className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium bg-slate-900 text-cyan-300 border border-cyan-500/30"
+            >
+              <FaFileAlt className="text-xs" />
+              View Resume
+            </button>
+            <a
+              href={PROFILE.resumeUrl}
+              download={PROFILE.resumeFileName}
+              className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-gradient-to-r from-cyan-500 to-indigo-600 text-white"
+            >
+              <FaDownload className="text-xs" />
+              Download CV
+            </a>
+          </div>
         </div>
       </div>
     </header>

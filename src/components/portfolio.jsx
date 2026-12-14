@@ -82,11 +82,11 @@ export default function Portfolio() {
   }, [selectedCategory]);
 
   return (
-    <div className="max-w-screen-2xl mx-auto px-5 sm:px-8 lg:px-16 py-12 space-y-24">
+    <div className="max-w-screen-2xl mx-auto px-5 sm:px-8 lg:px-16 py-8 md:py-10 space-y-12">
       {/* Featured Projects Section */}
       <section id="PROJECTS" className="scroll-mt-24">
         <Reveal>
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
             <div>
               <span className="text-xs font-mono uppercase tracking-widest text-cyan-400">
                 02. Production Work
@@ -166,7 +166,7 @@ export default function Portfolio() {
       {/* Technical Skills Section */}
       <section id="SKILLS" className="scroll-mt-24">
         <Reveal>
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6">
             <div>
               <span className="text-xs font-mono uppercase tracking-widest text-cyan-400">
                 03. Tech Stack
